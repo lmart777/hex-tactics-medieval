@@ -4,6 +4,8 @@ A turn-based tactical wargame for the browser, set between the 13th and 17th cen
 
 No build step and no dependencies: everything is plain HTML, CSS and JavaScript, and all artwork (terrain, heraldry, unit counters) is painted procedurally on a canvas.
 
+**Play in the browser:** https://claude.ai/artifact/6EUw7jby1kzHqeKF8Es4P6 (visible to the repo owner)
+
 ## How to play
 
 Open `index.html` in a modern browser (Chrome, Edge, Firefox or Safari), or serve the folder with any static server, for example `python3 -m http.server`.
