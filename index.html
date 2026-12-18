@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banners &amp; Bastions: Hex Tactics 1200–1700</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">Banners &amp; Bastions</span>
+      <span class="brand-sub">Hex Tactics · 1200–1700</span>
+    </div>
+    <div id="topbar-battle" class="topbar-battle hidden">
+      <span id="turn-label" class="turn-label"></span>
+      <button id="btn-newmap" class="btn ghost">New map</button>
+      <button id="btn-start" class="btn primary">Begin battle</button>
+      <button id="btn-endturn" class="btn primary">End turn <kbd>E</kbd></button>
+      <button id="btn-help" class="btn ghost">Rules</button>
+    </div>
+  </header>
+
+  <!-- 1. Setup: era and factions -->
+  <main id="screen-setup" class="screen">
+    <section class="panel parchment">
+      <h2>1. Choose the era</h2>
+      <div id="era-list" class="era-list"></div>
+    </section>
+    <section class="panel parchment">
+      <h2>2. Choose your nation</h2>
+      <div id="faction-list" class="faction-list"></div>
+    </section>
+    <section class="panel parchment setup-foot">
+      <div>
+        <h2>3. Your opponent</h2>
+        <select id="enemy-select"></select>
+        <p class="hint">The computer commands the enemy army with the same budget of <b id="budget-hint"></b> points.</p>
+      </div>
+      <button id="btn-to-muster" class="btn primary big">Muster the army →</button>
+    </section>
+  </main>
+
+  <!-- 2. Muster: buy units -->
+  <main id="screen-muster" class="screen hidden">
+    <section class="panel parchment muster-pool">
+      <div class="muster-head">
+        <h2 id="muster-title">Muster</h2>
+        <div class="filters" id="cat-filters"></div>
+      </div>
+      <div id="unit-pool" class="unit-pool"></div>
+    </section>
+    <aside class="panel parchment muster-side">
+      <div id="muster-arms" class="muster-arms"></div>
+      <div class="budget">
+        <div class="budget-row"><span>War chest</span><b id="budget-text"></b></div>
+        <div class="bar"><div id="budget-bar"></div></div>
+      </div>
+      <div id="army-list" class="army-list"></div>
+      <div id="unit-detail" class="unit-detail"></div>
+      <div class="muster-actions">
+        <button id="btn-back" class="btn ghost">← Back</button>
+        <button id="btn-clear" class="btn ghost">Clear</button>
+        <button id="btn-autofill" class="btn ghost">Auto-fill</button>
+        <button id="btn-to-battle" class="btn primary">To the field →</button>
+      </div>
+      <p id="muster-warning" class="warning"></p>
+    </aside>
+  </main>
+
+  <!-- 3. Battle -->
+  <main id="screen-battle" class="screen hidden">
+    <div class="board-wrap">
+      <canvas id="board"></canvas>
+      <div id="banner" class="banner hidden"></div>
+    </div>
+    <aside class="battle-side">
+      <section class="panel parchment" id="army-status"></section>
+      <section class="panel parchment" id="info-panel"></section>
+      <section class="panel parchment log-panel">
+        <h3>Chronicle</h3>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-card parchment" id="modal-card"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/hex.js"></script>
+  <script src="js/mapgen.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/combat.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
