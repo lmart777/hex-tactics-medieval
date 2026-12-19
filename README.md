@@ -18,7 +18,7 @@ Open `index.html` in a modern browser (Chrome, Edge, Firefox or Safari), or serv
 
 ## Battlefields
 
-Every map rolls one of eight landscapes (river valley, two rivers, a river across the field, open steppe, forest borderland, highlands, lake district, fenland) and a season (summer, late summer, autumn, winter). Fords and bridges are only placed where the river runs straight, so each one has dry land on both banks, and every map is checked to be crossable from one side to the other.
+Open fields always dominate: woods, hills and marsh cover a fixed share of each map (on a typical map about 8% woods, 7% hills, 3% marsh and 5% river, so roughly three quarters is open ground; special landscapes such as forest borderland or highlands raise their own feature to about 20%). Every map rolls one of eight landscapes (river valley, two rivers, a river across the field, open steppe, forest borderland, highlands, lake district, fenland) and a season (summer, late summer, autumn, winter). Fords and bridges are only placed where the river runs straight, so each one has dry land on both banks, and every map is checked to be crossable from one side to the other.
 
 ## Rules
 

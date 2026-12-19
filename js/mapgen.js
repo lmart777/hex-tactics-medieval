@@ -9,15 +9,17 @@ const DEPLOY_COLS = 3;   // width of each side's deployment zone
 
 // hills / forest / marsh: noise thresholds (lower = more of it)
 // rivers: list of river kinds to carve; lakes: number of lakes
+// hills / forest / marsh: share of the board (open fields stay dominant)
+// rivers: list of river kinds to carve; lakes: number of lakes
 const LANDSCAPES = [
-  { id: 'valley',   name: 'River valley',      hills: 0.64, forest: 0.60, marsh: 0.80, rivers: ['ns'],          lakes: 0 },
-  { id: 'twin',     name: 'Two rivers',        hills: 0.66, forest: 0.62, marsh: 0.80, rivers: ['ns', 'trib'],  lakes: 0 },
-  { id: 'across',   name: 'River crossing',    hills: 0.62, forest: 0.60, marsh: 0.82, rivers: ['we'],          lakes: 0 },
-  { id: 'steppe',   name: 'Open steppe',       hills: 0.72, forest: 0.80, marsh: 0.90, rivers: [],              lakes: 0, kurgans: 6 },
-  { id: 'forest',   name: 'Forest borderland', hills: 0.68, forest: 0.47, marsh: 0.84, rivers: ['stream'],      lakes: 0 },
-  { id: 'highland', name: 'Highlands',         hills: 0.50, forest: 0.62, marsh: 0.95, rivers: [],              lakes: 1 },
-  { id: 'lakes',    name: 'Lake district',     hills: 0.66, forest: 0.58, marsh: 0.74, rivers: [],              lakes: 3 },
-  { id: 'fens',     name: 'Fenland',           hills: 0.75, forest: 0.64, marsh: 0.62, rivers: ['ns'],          lakes: 1 },
+  { id: 'valley',   name: 'River valley',      hills: 0.07, forest: 0.09, marsh: 0.03, rivers: ['ns'],          lakes: 0 },
+  { id: 'twin',     name: 'Two rivers',        hills: 0.06, forest: 0.08, marsh: 0.03, rivers: ['ns', 'trib'],  lakes: 0 },
+  { id: 'across',   name: 'River crossing',    hills: 0.07, forest: 0.09, marsh: 0.03, rivers: ['we'],          lakes: 0 },
+  { id: 'steppe',   name: 'Open steppe',       hills: 0.03, forest: 0.02, marsh: 0.01, rivers: [],              lakes: 0, kurgans: 3 },
+  { id: 'forest',   name: 'Forest borderland', hills: 0.05, forest: 0.22, marsh: 0.03, rivers: ['stream'],      lakes: 0 },
+  { id: 'highland', name: 'Highlands',         hills: 0.20, forest: 0.07, marsh: 0.01, rivers: [],              lakes: 1 },
+  { id: 'lakes',    name: 'Lake district',     hills: 0.06, forest: 0.08, marsh: 0.05, rivers: [],              lakes: 2 },
+  { id: 'fens',     name: 'Fenland',           hills: 0.03, forest: 0.07, marsh: 0.10, rivers: ['ns'],          lakes: 1 },
 ];
 const SEASONS = ['summer', 'summer', 'late summer', 'autumn', 'winter'];
 
@@ -46,13 +48,17 @@ function tryGenerate(seed, force = false) {
   const at = (c, r) => grid[r][c];
   const freq = 0.22 + rand() * 0.14;
 
-  // --- elevation & woods from layered noise
+  // --- elevation & woods from layered noise; the landscape sets how much
+  // of the board each covers, so open ground always dominates
+  const total = ROWS * COLS;
+  const elev = [], wood = [];
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
-    const e = noiseE(c * freq, r * freq) * 0.7 + noiseE(c * 0.7 + 50, r * 0.7) * 0.3;
-    const f = noiseF(c * freq * 1.2, r * freq * 1.2) * 0.75 + noiseF(c * 0.9 + 9, r * 0.9) * 0.25;
-    if (e > land.hills) at(c, r).t = 'hills';
-    else if (f > land.forest) at(c, r).t = 'forest';
+    elev.push({ c, r, v: noiseE(c * freq, r * freq) * 0.7 + noiseE(c * 0.7 + 50, r * 0.7) * 0.3 });
+    wood.push({ c, r, v: noiseF(c * freq * 1.2, r * freq * 1.2) * 0.75 + noiseF(c * 0.9 + 9, r * 0.9) * 0.25 });
   }
+  elev.sort((a, b) => b.v - a.v).slice(0, Math.round(total * land.hills)).forEach(h => { at(h.c, h.r).t = 'hills'; });
+  wood.sort((a, b) => b.v - a.v).filter(h => at(h.c, h.r).t === 'plains')
+    .slice(0, Math.round(total * land.forest)).forEach(h => { at(h.c, h.r).t = 'forest'; });
   // steppe burial mounds
   for (let i = 0; i < (land.kurgans || 0); i++) {
     const c = DEPLOY_COLS + Math.floor(rand() * (COLS - DEPLOY_COLS * 2)), r = Math.floor(rand() * ROWS);
@@ -64,7 +70,7 @@ function tryGenerate(seed, force = false) {
   for (let i = 0; i < land.lakes; i++) {
     const c0 = DEPLOY_COLS + 2 + Math.floor(rand() * (COLS - DEPLOY_COLS * 2 - 4));
     const r0 = 1 + Math.floor(rand() * (ROWS - 2));
-    const size = 3 + Math.floor(rand() * 5);
+    const size = 3 + Math.floor(rand() * 3);
     const blob = [{ c: c0, r: r0 }];
     const inBlob = new Set([key(c0, r0)]);
     while (blob.length < size) {
@@ -77,7 +83,7 @@ function tryGenerate(seed, force = false) {
     for (const b of blob) at(b.c, b.r).t = 'lake';
     for (const b of blob) for (const n of neighbors(b.c, b.r)) {
       const h = at(n.c, n.r);
-      if (h.t !== 'lake' && rand() < 0.4) h.t = 'marsh';
+      if (h.t !== 'lake' && rand() < 0.25) h.t = 'marsh';
     }
     lakes.push(blob);
   }
@@ -97,15 +103,17 @@ function tryGenerate(seed, force = false) {
     placeCrossings(rand, at, path, path.length > 10 ? (rand() < 0.5 ? 3 : 4) : 2);
   }
 
-  // --- marshes along banks and in low pockets
+  // --- marshes along banks and in low pockets (fixed share of the board)
   const waterSet = h => h.t === 'river' || h.t === 'lake';
+  const bog = [];
   for (let r = 0; r < ROWS; r++) for (let c = DEPLOY_COLS; c < COLS - DEPLOY_COLS; c++) {
     const h = at(c, r);
     if (h.t !== 'plains' && h.t !== 'forest') continue;
     const nearWater = neighbors(c, r).some(nb => waterSet(at(nb.c, nb.r)));
-    const m = noiseM(c * 0.4, r * 0.4);
-    if ((nearWater && rand() < 0.2) || m > land.marsh) h.t = 'marsh';
+    bog.push({ h, v: noiseM(c * 0.4, r * 0.4) + (nearWater ? 0.3 : 0) + rand() * 0.15 });
   }
+  const already = grid.flat().filter(h => h.t === 'marsh').length;
+  bog.sort((a, b) => b.v - a.v).slice(0, Math.max(0, Math.round(total * land.marsh) - already)).forEach(b => { b.h.t = 'marsh'; });
   // crossings need dry approaches so guns can use them too
   for (const path of rivers) for (const p of path) {
     const t = at(p.c, p.r).t;
