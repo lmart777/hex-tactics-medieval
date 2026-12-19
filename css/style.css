@@ -168,3 +168,5 @@ select { font-family: inherit; font-size: 16px; padding: 6px 10px; border-radius
   #screen-battle, #screen-muster { grid-template-columns: 1fr; }
   .era-list { grid-template-columns: repeat(2, 1fr); }
 }
+
+.faction-card b.doctrine { font-family: 'EB Garamond', serif; font-size: 14px; color: #7a1f18; }

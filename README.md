@@ -16,6 +16,10 @@ Open `index.html` in a modern browser (Chrome, Edge, Firefox or Safari), or serv
 4. **Deploy** in the gold zone on the left. Click a unit, then a free hex to move it, or another unit to swap. *New map* rerolls the battlefield.
 5. **Fight.** Click a unit to see where it can move (gold hexes) and whom it can attack (red ring = melee, orange ring = missiles). Hover an enemy to see a damage forecast. Press **End turn** (or `E`) when done.
 
+## Battlefields
+
+Every map rolls one of eight landscapes (river valley, two rivers, a river across the field, open steppe, forest borderland, highlands, lake district, fenland) and a season (summer, late summer, autumn, winter). Fords and bridges are only placed where the river runs straight, so each one has dry land on both banks, and every map is checked to be crossable from one side to the other.
+
 ## Rules
 
 - **Turns:** you move first. Each unit may move once and then attack once; attacking ends its move.
@@ -35,6 +39,8 @@ Open `index.html` in a modern browser (Chrome, Edge, Firefox or Safari), or serv
 
 ## Units (50)
 
+_Base values below; each nation's doctrine then modifies them._
+
 ### Commanders (9)
 
 | Unit | Cost | Atk | Missile (range) | Def | Move | Str | Abilities | Years | Nations |
@@ -53,12 +59,12 @@ Open `index.html` in a modern browser (Chrome, Edge, Firefox or Safari), or serv
 
 | Unit | Cost | Atk | Missile (range) | Def | Move | Str | Abilities | Years | Nations |
 |---|---|---|---|---|---|---|---|---|---|
-| Knights | 120 | 9 | – | 7 | 5 | 10 | charge, armored | 1200–1500 | POL, LIT, HRE, FRA, ENG, HUN, SPA, SWE |
+| Knights | 120 | 9 | – | 7 | 5 | 10 | charge, armored | 1200–1500 | POL, LIT, HRE, FRA, ENG, HUN, SPA |
 | Knight Brothers | 135 | 9 | – | 8 | 5 | 10 | charge, armored | 1200–1525 | TEU |
 | Gendarmes | 140 | 10 | – | 8 | 5 | 10 | charge, armored | 1445–1600 | FRA |
 | Winged Hussars | 140 | 10 | – | 6 | 6 | 10 | charge | 1500–1700 | POL, LIT |
 | Light Hussars | 70 | 6 | – | 4 | 7 | 10 | charge | 1450–1600 | HUN, POL, HRE |
-| Mounted Sergeants | 85 | 7 | – | 5 | 5 | 10 | charge | 1200–1450 | HRE, FRA, ENG, TEU, HUN, SPA, SWE, POL |
+| Mounted Sergeants | 85 | 7 | – | 5 | 5 | 10 | charge | 1200–1450 | HRE, FRA, ENG, TEU, HUN, SPA |
 | Horse Archers | 80 | 4 | 5 (2) | 3 | 7 | 10 | – | 1200–1700 | HOR, OTT, MUS, HUN |
 | Mongol Heavy Lancers | 110 | 8 | – | 6 | 6 | 10 | charge, armored | 1240–1502 | HOR |
 | Sipahi | 95 | 7 | – | 5 | 6 | 10 | charge | 1350–1700 | OTT |
@@ -74,7 +80,7 @@ Open `index.html` in a modern browser (Chrome, Edge, Firefox or Safari), or serv
 
 | Unit | Cost | Atk | Missile (range) | Def | Move | Str | Abilities | Years | Nations |
 |---|---|---|---|---|---|---|---|---|---|
-| Peasant Levy | 20 | 3 | – | 3 | 4 | 10 | – | 1200–1700 | POL, LIT, HRE, FRA, ENG, HUN, MUS, TEU, SPA, SWE |
+| Peasant Levy | 20 | 3 | – | 3 | 4 | 10 | – | 1200–1700 | POL, LIT, HUN, MUS, TEU |
 | Feudal Spearmen | 40 | 4 | – | 5 | 4 | 10 | antiCav | 1200–1500 | POL, LIT, HRE, FRA, ENG, HUN, MUS, TEU, SPA, SWE, SWI |
 | Dismounted Men-at-Arms | 90 | 7 | – | 7 | 3 | 10 | armored | 1300–1500 | ENG, FRA, HRE, TEU |
 | Crossbowmen | 60 | 3 | 6 (3) | 4 | 4 | 10 | – | 1200–1550 | HRE, FRA, TEU, POL, LIT, HUN, SPA, SWI, SWE |
@@ -83,8 +89,8 @@ Open `index.html` in a modern browser (Chrome, Edge, Firefox or Safari), or serv
 | Halberdiers | 70 | 7 | – | 5 | 4 | 10 | antiCav | 1300–1600 | SWI, HRE, HUN |
 | Landsknechts | 100 | 8 | – | 6 | 4 | 10 | antiCav | 1490–1600 | HRE |
 | Tercio | 140 | 7 | 5 (2) | 8 | 3 | 10 | antiCav | 1530–1650 | SPA |
-| Arquebusiers | 65 | 3 | 7 (2) | 3 | 4 | 10 | – | 1470–1620 | SPA, FRA, HRE, HUN, POL, SWI, ENG, SWE |
-| Musketeers | 80 | 3 | 8 (3) | 3 | 4 | 10 | – | 1580–1700 | SWE, HRE, FRA, SPA, POL, MUS, ENG, SWI, HUN |
+| Arquebusiers | 65 | 3 | 7 (2) | 3 | 4 | 10 | – | 1470–1620 | SPA, FRA, HRE, HUN, POL, SWI, ENG |
+| Musketeers | 80 | 3 | 8 (3) | 3 | 4 | 10 | – | 1580–1700 | SWE, HRE, FRA, SPA, POL, MUS, ENG |
 | Pikemen | 70 | 5 | – | 7 | 4 | 10 | antiCav | 1550–1700 | SWE, HRE, FRA, ENG, SPA, SWI |
 | Janissaries | 110 | 6 | 7 (2) | 5 | 4 | 10 | – | 1380–1700 | OTT |
 | Azab Archers | 45 | 3 | 5 (3) | 3 | 4 | 10 | – | 1300–1600 | OTT |
@@ -97,31 +103,31 @@ Open `index.html` in a modern browser (Chrome, Edge, Firefox or Safari), or serv
 
 | Unit | Cost | Atk | Missile (range) | Def | Move | Str | Abilities | Years | Nations |
 |---|---|---|---|---|---|---|---|---|---|
-| Springald | 70 | 1 | 6 (4) | 3 | 2 | 10 | – | 1200–1400 | HRE, FRA, ENG, TEU, HOR, SPA, POL, HUN |
-| Ribauldequin | 80 | 2 | 8 (2) | 3 | 2 | 10 | – | 1340–1500 | HRE, FRA, ENG, HUN, POL, TEU, SWI |
-| Bombard | 110 | 1 | 10 (4) | 3 | 1 | 10 | gun | 1350–1500 | OTT, HRE, FRA, ENG, HUN, TEU, POL, MUS, SPA, LIT |
-| Great Ottoman Cannon | 150 | 1 | 12 (5) | 4 | 1 | 10 | gun | 1450–1700 | OTT |
-| Field Culverin | 120 | 1 | 9 (5) | 3 | 2 | 10 | gun | 1480–1700 | SPA, FRA, HRE, ENG, SWE, POL, HUN, MUS, SWI, LIT |
-| Regimental Gun | 80 | 2 | 7 (3) | 3 | 3 | 10 | – | 1620–1700 | SWE, HRE, POL |
-| Gulyay-gorod | 120 | 3 | 7 (3) | 8 | 1 | 12 | fort | 1520–1700 | MUS |
+| Springald | 70 | 1 | 6 (5) | 3 | 2 | 10 | – | 1200–1400 | HRE, FRA, ENG, TEU, HOR, SPA, POL, HUN |
+| Ribauldequin | 80 | 2 | 8 (3) | 3 | 2 | 10 | – | 1340–1500 | HRE, FRA, ENG, HUN, POL, TEU, SWI |
+| Bombard | 110 | 1 | 10 (6) | 3 | 1 | 10 | gun | 1350–1500 | OTT, HRE, FRA, ENG, HUN, TEU, POL, MUS, SPA, LIT |
+| Great Ottoman Cannon | 150 | 1 | 12 (7) | 4 | 1 | 10 | gun | 1450–1700 | OTT |
+| Field Culverin | 120 | 1 | 9 (7) | 3 | 2 | 10 | gun | 1480–1700 | SPA, FRA, HRE, ENG, SWE, POL, HUN, MUS, SWI, LIT |
+| Regimental Gun | 80 | 2 | 7 (4) | 3 | 3 | 10 | – | 1620–1700 | SWE, HRE, POL |
+| Gulyay-gorod | 120 | 3 | 7 (4) | 8 | 1 | 12 | fort | 1520–1700 | MUS |
 
-## Nations (13)
+## Nations (13) and their doctrines
 
-| Code | Nation | Years | Character |
+| Code | Nation | Years | Doctrine |
 |---|---|---|---|
-| POL | Kingdom of Poland | 1200–1700 | Heavy knights in the Middle Ages, later the famous winged hussars and pancerni. |
-| TEU | Teutonic Order | 1200–1525 | Crusading monastic knights. Superb heavy cavalry, crossbows and early guns. |
-| LIT | Grand Duchy of Lithuania | 1240–1700 | Fast light horse from the eastern marches, boyar retinues and Polish allies. |
-| HRE | Holy Roman Empire | 1200–1700 | Imperial knights, then Landsknechts, reiters and cuirassiers. |
-| FRA | Kingdom of France | 1200–1700 | The flower of chivalry, later the gendarmes and the first royal artillery train. |
-| ENG | Kingdom of England | 1200–1700 | Longbowmen and dismounted men-at-arms; later pike, musket and horse. |
-| OTT | Ottoman Empire | 1300–1700 | Janissaries, sipahi horsemen, akinji raiders and enormous cannon. |
-| MUS | Muscovy | 1300–1700 | Mounted gentry archers, streltsy with berdysh axes and the walking fortress. |
-| HOR | Golden Horde | 1240–1502 | Mongol horse archers and lancers. Fast, deadly and hard to pin down. |
-| HUN | Kingdom of Hungary | 1200–1700 | Knights and the original hussars, the Black Army and the hajduks. |
-| SWI | Swiss Confederacy | 1291–1700 | No cavalry to speak of, but the most feared pike and halberd infantry in Europe. |
-| SPA | Castile and Spain | 1200–1700 | Almogavars of the Reconquista, then the tercios that dominated Europe. |
-| SWE | Kingdom of Sweden | 1300–1700 | Disciplined musketeer brigades, aggressive cavalry and light regimental guns. |
+| POL | Kingdom of Poland | 1200–1700 | **Noble Cavalry:** All cavalry +1 attack. |
+| TEU | Teutonic Order | 1200–1525 | **Crusader Discipline:** All units +1 defence. |
+| LIT | Grand Duchy of Lithuania | 1240–1700 | **Forest Warfare:** Moves through forest at open-ground cost (cavalry 2). Mounted missile troops +1 missile attack. |
+| HRE | Holy Roman Empire | 1200–1700 | **Imperial Companies:** All infantry +1 attack. |
+| FRA | Kingdom of France | 1200–1700 | **Furia Francese:** Cavalry charges hit for +70% instead of +40%. Artillery +1 range. |
+| ENG | Kingdom of England | 1200–1700 | **Massed Archery:** Missile infantry +1 range. Melee infantry +1 defence. |
+| OTT | Ottoman Empire | 1300–1700 | **Sultan's Arsenal:** Artillery +1 range and +2 missile attack. |
+| MUS | Muscovy | 1300–1700 | **Endless Levies:** All units cost 15% less. |
+| HOR | Golden Horde | 1240–1502 | **Mongol Horde:** Cavalry +1 movement. Horse archers +1 range. |
+| HUN | Kingdom of Hungary | 1200–1700 | **Border Warriors:** Cavalry +1 defence. Missile units +1 missile attack. |
+| SWI | Swiss Confederacy | 1291–1700 | **Pike Push:** Anti-cavalry infantry +1 attack and +1 movement. |
+| SPA | Castile and Spain | 1200–1700 | **Tercio Veterans:** All infantry +1 defence. Firearms +1 missile attack. |
+| SWE | Kingdom of Sweden | 1300–1700 | **Gustavian Reforms:** All cavalry gains Charge. Artillery +1 movement and +1 range. |
 
 ## Project layout
 

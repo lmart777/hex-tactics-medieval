@@ -36,7 +36,7 @@ function renderSetup() {
     const card = el('div', 'faction-card' + (f.id === setup.playerFac ? ' sel' : ''));
     card.appendChild(armsCanvas(f, 40));
     const n = unitsFor(f.id, setup.era).length;
-    card.appendChild(el('div', '', `<b>${f.name}</b><p>${f.desc}</p><p><i>${n} unit types in this era</i></p>`));
+    card.appendChild(el('div', '', `<b>${f.name}</b><p>${f.desc}</p><p><b class="doctrine">${DOCTRINES[f.id].name}:</b> ${DOCTRINES[f.id].desc}</p><p><i>${n} unit types in this era</i></p>`));
     card.onclick = () => { setup.playerFac = f.id; setup.army = []; renderSetup(); };
     list.appendChild(card);
   }
@@ -49,7 +49,7 @@ function renderSetup() {
 }
 
 // =========================================================== MUSTER SCREEN
-function armyCost() { return setup.army.reduce((s, id) => s + UNIT_BY_ID[id].cost, 0); }
+function armyCost() { return setup.army.reduce((s, id) => s + natUnit(id, setup.playerFac).cost, 0); }
 
 function renderMuster() {
   const fac = FAC[setup.playerFac];
@@ -101,7 +101,7 @@ function renderMuster() {
   const arms = $('#muster-arms');
   arms.innerHTML = '';
   arms.appendChild(armsCanvas(fac, 46));
-  arms.appendChild(el('div', '', `<b>${fac.name}</b><br><small>${setup.era.name} (${setup.era.from}–${setup.era.to})</small>`));
+  arms.appendChild(el('div', '', `<b>${fac.name}</b><br><small>${setup.era.name} (${setup.era.from}–${setup.era.to})</small><br><small><b>${DOCTRINES[fac.id].name}:</b> ${DOCTRINES[fac.id].desc}</small>`));
   $('#budget-text').textContent = `${spent} / ${BUDGET}`;
   $('#budget-bar').style.width = Math.min(100, spent / BUDGET * 100) + '%';
 
@@ -109,9 +109,9 @@ function renderMuster() {
   list.innerHTML = '';
   if (!setup.army.length) list.appendChild(el('div', 'army-empty', 'Your army is empty. Add units from the list, or use Auto-fill.'));
   const general = pickGeneral(setup.army);
-  const ids = [...new Set(setup.army)].sort((a, b) => Object.keys(CATEGORIES).indexOf(UNIT_BY_ID[a].cat) - Object.keys(CATEGORIES).indexOf(UNIT_BY_ID[b].cat) || UNIT_BY_ID[b].cost - UNIT_BY_ID[a].cost);
+  const ids = [...new Set(setup.army)].sort((a, b) => Object.keys(CATEGORIES).indexOf(natUnit(a, setup.playerFac).cat) - Object.keys(CATEGORIES).indexOf(natUnit(b, setup.playerFac).cat) || natUnit(b, setup.playerFac).cost - natUnit(a, setup.playerFac).cost);
   for (const id of ids) {
-    const u = UNIT_BY_ID[id];
+    const u = natUnit(id, setup.playerFac);
     const n = setup.army.filter(x => x === id).length;
     const row = el('div', 'army-item');
     row.appendChild(counterCanvas(u, fac, 30));
@@ -123,8 +123,8 @@ function renderMuster() {
     row.appendChild(rm);
     list.appendChild(row);
   }
-  const hasCmd = setup.army.some(id => UNIT_BY_ID[id].cat === 'cmd');
-  const fighting = setup.army.filter(id => UNIT_BY_ID[id].cat !== 'cmd').length;
+  const hasCmd = setup.army.some(id => natUnit(id, setup.playerFac).cat === 'cmd');
+  const fighting = setup.army.filter(id => natUnit(id, setup.playerFac).cat !== 'cmd').length;
   $('#btn-to-battle').disabled = !hasCmd || fighting < 2;
   $('#muster-warning').textContent = !hasCmd ? 'You need at least one commander. The most senior one becomes your General: if he falls, the battle is lost.'
     : fighting < 2 ? 'Recruit at least two fighting units.' : '';
@@ -155,8 +155,8 @@ function pickGeneral(ids) {
 
 // =========================================================== BATTLE SETUP
 let uidSeq = 1;
-function makeUnit(id, side, isGeneral) {
-  const def = UNIT_BY_ID[id];
+function makeUnit(id, side, isGeneral, facId) {
+  const def = natUnit(id, facId);
   return { uid: uidSeq++, def, side, c: -1, r: -1, hp: def.hp, maxHp: def.hp, alive: true,
     moved: false, attacked: false, movedDist: 0, general: isGeneral };
 }
@@ -181,7 +181,7 @@ function startBattle() {
     for (const id of s.army) {
       const isGen = !genDone && id === gen;
       if (isGen) genDone = true;
-      G.units.push(makeUnit(id, side, isGen));
+      G.units.push(makeUnit(id, side, isGen, s.fac.id));
     }
   });
   $('#log').innerHTML = '';
@@ -664,6 +664,7 @@ function renderSidebar() {
     row.appendChild(box);
     st.appendChild(row);
   });
+  st.appendChild(el('p', 'hint', `Battlefield: ${G.map.landscape.name}, ${G.map.season}.`));
   st.appendChild(el('p', 'hint', `Routs at ${Math.round(ROUT_FRACTION * 100)}% strength or if the General (★) falls.`));
   renderInfo();
 }
@@ -749,7 +750,7 @@ function init() {
   $('#btn-clear').onclick = () => { setup.army = []; renderMuster(); };
   $('#btn-autofill').onclick = () => { setup.army = buildRandomArmy(setup.playerFac, setup.era, BUDGET, setup.army); renderMuster(); };
   $('#btn-to-battle').onclick = startBattle;
-  $('#btn-newmap').onclick = () => { if (G && G.phase === 'deploy') { select(null); newMap(); } };
+  $('#btn-newmap').onclick = () => { if (G && G.phase === 'deploy') { select(null); newMap(); renderSidebar(); } };
   $('#btn-start').onclick = beginBattle;
   $('#btn-endturn').onclick = endPlayerTurn;
   $('#btn-help').onclick = showRules;

@@ -53,6 +53,7 @@ const TERRAIN = {
   forest:  { name: 'Forest',     cost: { inf: 2, cav: 3, art: 3, cmd: 2 },  def: 1.35, desc: 'Cover for defenders. No charges into woods.' },
   hills:   { name: 'Hills',      cost: { inf: 2, cav: 2, art: 3, cmd: 2 },  def: 1.30, desc: 'High ground: better defence, +1 range for missile troops.' },
   marsh:   { name: 'Marsh',      cost: { inf: 3, cav: 4, art: 99, cmd: 3 }, def: 0.85, desc: 'Boggy ground. Slow going, no charges, no guns.' },
+  lake:    { name: 'Lake',       cost: { inf: 99, cav: 99, art: 99, cmd: 99 }, def: 1.00, desc: 'Deep water. Impassable.' },
   river:   { name: 'River',      cost: { inf: 99, cav: 99, art: 99, cmd: 99 }, def: 1.00, desc: 'Impassable. Cross at fords or bridges.' },
   ford:    { name: 'Ford',       cost: { inf: 2, cav: 2, art: 3, cmd: 2 },  def: 0.75, desc: 'Shallow crossing. Units in the water fight badly.' },
   bridge:  { name: 'Bridge',     cost: { inf: 1, cav: 1, art: 1, cmd: 1 },  def: 0.90, desc: 'A narrow crossing point.' },
@@ -111,7 +112,7 @@ const UNITS = [
 
   // ---------------- Cavalry (16) ----------------
   { id: 'knights', cat: 'cav', name: 'Knights', cost: 120, hp: 10, atk: 9, def: 7, rng: 0, ratk: 0, mv: 5,
-    traits: ['charge', 'armored'], icon: 'lance', from: 1200, to: 1500, f: ['POL', 'LIT', 'HRE', 'FRA', 'ENG', 'HUN', 'SPA', 'SWE'],
+    traits: ['charge', 'armored'], icon: 'lance', from: 1200, to: 1500, f: ['POL', 'LIT', 'HRE', 'FRA', 'ENG', 'HUN', 'SPA'],
     desc: 'Mail- and later plate-armoured lancers. Devastating in a charge on open ground.' },
   { id: 'teutonic', cat: 'cav', name: 'Knight Brothers', cost: 135, hp: 10, atk: 9, def: 8, rng: 0, ratk: 0, mv: 5,
     traits: ['charge', 'armored'], icon: 'lance', from: 1200, to: 1525, f: ['TEU'],
@@ -126,7 +127,7 @@ const UNITS = [
     traits: ['charge'], icon: 'sabre', from: 1450, to: 1600, f: ['HUN', 'POL', 'HRE'],
     desc: 'Serbian and Hungarian light lancers. Fast raiders and pursuers.' },
   { id: 'sergeants', cat: 'cav', name: 'Mounted Sergeants', cost: 85, hp: 10, atk: 7, def: 5, rng: 0, ratk: 0, mv: 5,
-    traits: ['charge'], icon: 'horse', from: 1200, to: 1450, f: ['HRE', 'FRA', 'ENG', 'TEU', 'HUN', 'SPA', 'SWE', 'POL'],
+    traits: ['charge'], icon: 'horse', from: 1200, to: 1450, f: ['HRE', 'FRA', 'ENG', 'TEU', 'HUN', 'SPA'],
     desc: 'Non-noble medium cavalry that supported the knights.' },
   { id: 'horsearchers', cat: 'cav', name: 'Horse Archers', cost: 80, hp: 10, atk: 4, def: 3, rng: 2, ratk: 5, mv: 7,
     traits: [], icon: 'bowhorse', from: 1200, to: 1700, f: ['HOR', 'OTT', 'MUS', 'HUN'],
@@ -161,7 +162,7 @@ const UNITS = [
 
   // ---------------- Infantry (18) ----------------
   { id: 'levy', cat: 'inf', name: 'Peasant Levy', cost: 20, hp: 10, atk: 3, def: 3, rng: 0, ratk: 0, mv: 4,
-    traits: [], icon: 'flail', from: 1200, to: 1700, f: ['POL', 'LIT', 'HRE', 'FRA', 'ENG', 'HUN', 'MUS', 'TEU', 'SPA', 'SWE'],
+    traits: [], icon: 'flail', from: 1200, to: 1700, f: ['POL', 'LIT', 'HUN', 'MUS', 'TEU'],
     desc: 'Poorly armed farmers called up for war. Good for holding ground, little else.' },
   { id: 'spearmen', cat: 'inf', name: 'Feudal Spearmen', cost: 40, hp: 10, atk: 4, def: 5, rng: 0, ratk: 0, mv: 4,
     traits: ['antiCav'], icon: 'spear', from: 1200, to: 1500, f: ['POL', 'LIT', 'HRE', 'FRA', 'ENG', 'HUN', 'MUS', 'TEU', 'SPA', 'SWE', 'SWI'],
@@ -188,10 +189,10 @@ const UNITS = [
     traits: ['antiCav'], icon: 'pike', from: 1530, to: 1650, f: ['SPA'],
     desc: 'A great square of pikes ringed by arquebusiers. The backbone of Spanish power.' },
   { id: 'arquebus', cat: 'inf', name: 'Arquebusiers', cost: 65, hp: 10, atk: 3, def: 3, rng: 2, ratk: 7, mv: 4,
-    traits: [], icon: 'musket', from: 1470, to: 1620, f: ['SPA', 'FRA', 'HRE', 'HUN', 'POL', 'SWI', 'ENG', 'SWE'],
+    traits: [], icon: 'musket', from: 1470, to: 1620, f: ['SPA', 'FRA', 'HRE', 'HUN', 'POL', 'SWI', 'ENG'],
     desc: 'Early matchlock gunners. Short range, but armour no longer protects.' },
   { id: 'musketeers', cat: 'inf', name: 'Musketeers', cost: 80, hp: 10, atk: 3, def: 3, rng: 3, ratk: 8, mv: 4,
-    traits: [], icon: 'musket', from: 1580, to: 1700, f: ['SWE', 'HRE', 'FRA', 'SPA', 'POL', 'MUS', 'ENG', 'SWI', 'HUN'],
+    traits: [], icon: 'musket', from: 1580, to: 1700, f: ['SWE', 'HRE', 'FRA', 'SPA', 'POL', 'MUS', 'ENG'],
     desc: 'Heavy matchlock muskets fired in salvoes by ranks.' },
   { id: 'pikemen', cat: 'inf', name: 'Pikemen', cost: 70, hp: 10, atk: 5, def: 7, rng: 0, ratk: 0, mv: 4,
     traits: ['antiCav'], icon: 'pike', from: 1550, to: 1700, f: ['SWE', 'HRE', 'FRA', 'ENG', 'SPA', 'SWI'],
@@ -216,25 +217,25 @@ const UNITS = [
     desc: 'Lightly equipped Iberian veterans who hurl javelins and close with short swords.' },
 
   // ---------------- Artillery (7) ----------------
-  { id: 'springald', cat: 'art', name: 'Springald', cost: 70, hp: 10, atk: 1, def: 3, rng: 4, ratk: 6, mv: 2,
+  { id: 'springald', cat: 'art', name: 'Springald', cost: 70, hp: 10, atk: 1, def: 3, rng: 5, ratk: 6, mv: 2,
     traits: [], icon: 'engine', from: 1200, to: 1400, f: ['HRE', 'FRA', 'ENG', 'TEU', 'HOR', 'SPA', 'POL', 'HUN'],
     desc: 'A torsion engine shooting heavy bolts. Accurate and reusable on the field.' },
-  { id: 'ribauld', cat: 'art', name: 'Ribauldequin', cost: 80, hp: 10, atk: 2, def: 3, rng: 2, ratk: 8, mv: 2,
+  { id: 'ribauld', cat: 'art', name: 'Ribauldequin', cost: 80, hp: 10, atk: 2, def: 3, rng: 3, ratk: 8, mv: 2,
     traits: [], icon: 'organ', from: 1340, to: 1500, f: ['HRE', 'FRA', 'ENG', 'HUN', 'POL', 'TEU', 'SWI'],
     desc: 'An organ gun of many small barrels fired in a single deadly volley.' },
-  { id: 'bombard', cat: 'art', name: 'Bombard', cost: 110, hp: 10, atk: 1, def: 3, rng: 4, ratk: 10, mv: 1,
+  { id: 'bombard', cat: 'art', name: 'Bombard', cost: 110, hp: 10, atk: 1, def: 3, rng: 6, ratk: 10, mv: 1,
     traits: ['gun'], icon: 'cannon', from: 1350, to: 1500, f: ['OTT', 'HRE', 'FRA', 'ENG', 'HUN', 'TEU', 'POL', 'MUS', 'SPA', 'LIT'],
     desc: 'A huge wrought-iron gun. Slow and clumsy, but each stone ball tears through ranks.' },
-  { id: 'greatgun', cat: 'art', name: 'Great Ottoman Cannon', cost: 150, hp: 10, atk: 1, def: 4, rng: 5, ratk: 12, mv: 1,
+  { id: 'greatgun', cat: 'art', name: 'Great Ottoman Cannon', cost: 150, hp: 10, atk: 1, def: 4, rng: 7, ratk: 12, mv: 1,
     traits: ['gun'], icon: 'cannon', from: 1450, to: 1700, f: ['OTT'],
     desc: 'Massive bronze guns of the Sultan\'s artillery corps.' },
-  { id: 'culverin', cat: 'art', name: 'Field Culverin', cost: 120, hp: 10, atk: 1, def: 3, rng: 5, ratk: 9, mv: 2,
+  { id: 'culverin', cat: 'art', name: 'Field Culverin', cost: 120, hp: 10, atk: 1, def: 3, rng: 7, ratk: 9, mv: 2,
     traits: ['gun'], icon: 'cannon', from: 1480, to: 1700, f: ['SPA', 'FRA', 'HRE', 'ENG', 'SWE', 'POL', 'HUN', 'MUS', 'SWI', 'LIT'],
     desc: 'A long-barrelled bronze field gun with great range.' },
-  { id: 'regimental', cat: 'art', name: 'Regimental Gun', cost: 80, hp: 10, atk: 2, def: 3, rng: 3, ratk: 7, mv: 3,
+  { id: 'regimental', cat: 'art', name: 'Regimental Gun', cost: 80, hp: 10, atk: 2, def: 3, rng: 4, ratk: 7, mv: 3,
     traits: [], icon: 'lightgun', from: 1620, to: 1700, f: ['SWE', 'HRE', 'POL'],
     desc: 'Light 3-pounders that keep pace with the infantry. A Swedish innovation.' },
-  { id: 'gulyay', cat: 'art', name: 'Gulyay-gorod', cost: 120, hp: 12, atk: 3, def: 8, rng: 3, ratk: 7, mv: 1,
+  { id: 'gulyay', cat: 'art', name: 'Gulyay-gorod', cost: 120, hp: 12, atk: 3, def: 8, rng: 4, ratk: 7, mv: 1,
     traits: ['fort'], icon: 'wagon', from: 1520, to: 1700, f: ['MUS'],
     desc: 'A walking fortress of wooden wall panels on wagons, bristling with guns.' },
 ];
@@ -242,6 +243,53 @@ const UNITS = [
 const UNIT_BY_ID = Object.fromEntries(UNITS.map(u => [u.id, u]));
 
 function factionAvailable(fac, era) { return fac.from <= era.to && fac.to >= era.from; }
+// ---------------------------------------------------------------------------
+// National doctrines: every nation modifies its units in its own way, so the
+// same unit type fights differently under different banners.
+// ---------------------------------------------------------------------------
+const isMissile = u => u.rng > 0 && u.ratk >= u.atk;
+const isFirearm = u => ['musket', 'pistol'].includes(u.icon) || u.id === 'janissary';
+const DOCTRINES = {
+  POL: { name: 'Noble Cavalry', desc: 'All cavalry +1 attack.',
+    apply: u => { if (u.cat === 'cav') u.atk += 1; } },
+  TEU: { name: 'Crusader Discipline', desc: 'All units +1 defence.',
+    apply: u => { u.def += 1; } },
+  LIT: { name: 'Forest Warfare', desc: 'Moves through forest at open-ground cost (cavalry 2). Mounted missile troops +1 missile attack.',
+    apply: u => { u.forestWalk = true; if (u.cat === 'cav' && u.rng) u.ratk += 1; } },
+  HRE: { name: 'Imperial Companies', desc: 'All infantry +1 attack.',
+    apply: u => { if (u.cat === 'inf') u.atk += 1; } },
+  FRA: { name: 'Furia Francese', desc: 'Cavalry charges hit for +70% instead of +40%. Artillery +1 range.',
+    apply: u => { if (u.traits.includes('charge')) u.chargeBonus = 0.7; if (u.cat === 'art') u.rng += 1; } },
+  ENG: { name: 'Massed Archery', desc: 'Missile infantry +1 range. Melee infantry +1 defence.',
+    apply: u => { if (u.cat === 'inf') { if (isMissile(u)) u.rng += 1; else u.def += 1; } } },
+  OTT: { name: 'Sultan\'s Arsenal', desc: 'Artillery +1 range and +2 missile attack.',
+    apply: u => { if (u.cat === 'art') { u.rng += 1; u.ratk += 2; } } },
+  MUS: { name: 'Endless Levies', desc: 'All units cost 15% less.',
+    apply: u => { u.cost = Math.round(u.cost * 0.85 / 5) * 5; } },
+  HOR: { name: 'Mongol Horde', desc: 'Cavalry +1 movement. Horse archers +1 range.',
+    apply: u => { if (u.cat === 'cav') { u.mv += 1; if (u.rng) u.rng += 1; } } },
+  HUN: { name: 'Border Warriors', desc: 'Cavalry +1 defence. Missile units +1 missile attack.',
+    apply: u => { if (u.cat === 'cav') u.def += 1; if (isMissile(u) && u.cat !== 'art') u.ratk += 1; } },
+  SWI: { name: 'Pike Push', desc: 'Anti-cavalry infantry +1 attack and +1 movement.',
+    apply: u => { if (u.cat === 'inf' && u.traits.includes('antiCav')) { u.atk += 1; u.mv += 1; } } },
+  SPA: { name: 'Tercio Veterans', desc: 'All infantry +1 defence. Firearms +1 missile attack.',
+    apply: u => { if (u.cat === 'inf') u.def += 1; if (isFirearm(u)) u.ratk += 1; } },
+  SWE: { name: 'Gustavian Reforms', desc: 'All cavalry gains Charge. Artillery +1 movement and +1 range.',
+    apply: u => { if (u.cat === 'cav' && !u.traits.includes('charge')) u.traits.push('charge'); if (u.cat === 'art') { u.mv += 1; u.rng += 1; } } },
+};
+
+const _natCache = new Map();
+function natUnit(id, facId) {
+  const k = id + '@' + facId;
+  if (!_natCache.has(k)) {
+    const base = UNIT_BY_ID[id];
+    const u = { ...base, traits: base.traits.slice() };
+    if (DOCTRINES[facId]) DOCTRINES[facId].apply(u);
+    _natCache.set(k, u);
+  }
+  return _natCache.get(k);
+}
+
 function unitsFor(facId, era) {
-  return UNITS.filter(u => u.f.includes(facId) && u.from <= era.to && u.to >= era.from);
+  return UNITS.filter(u => u.f.includes(facId) && u.from <= era.to && u.to >= era.from).map(u => natUnit(u.id, facId));
 }

@@ -4,16 +4,42 @@
 // ---------------------------------------------------------------------------
 'use strict';
 
-const TERRAIN_BASE = {
-  plains:  ['#8a8d52', '#7d834a'],
-  forest:  ['#5b6a38', '#4d5c30'],
-  hills:   ['#9a8e5e', '#8a7f52'],
-  marsh:   ['#6e7448', '#626a44'],
-  river:   ['#6f7449', '#666b44'],
-  ford:    ['#7d7a4e', '#727049'],
-  bridge:  ['#7f8350', '#757a4a'],
-  village: ['#8f8a55', '#857f4e'],
+// colour palettes per season
+const PALETTES = {
+  summer: {
+    base: { plains: ['#8a8d52', '#7d834a'], forest: ['#5b6a38', '#4d5c30'], hills: ['#9a8e5e', '#8a7f52'], marsh: ['#6e7448', '#626a44'],
+      river: ['#6f7449', '#666b44'], lake: ['#6f7449', '#666b44'], ford: ['#7d7a4e', '#727049'], bridge: ['#7f8350', '#757a4a'], village: ['#8f8a55', '#857f4e'] },
+    tuft: ['rgba(60,70,25,0.35)', 'rgba(190,185,120,0.25)'],
+    farm: ['rgba(196,170,90,0.55)', 'rgba(140,150,80,0.45)', 'rgba(130,100,60,0.45)', 'rgba(175,160,95,0.5)'],
+    leaf: [['#8ea050', '#4e6630'], ['#7f9548', '#46602e']], leafDark: '#2a3a1a', conifer: ['#5d7440', '#1f2e17'],
+    water: ['#3c5a63', '#4c6e76', 'rgba(120,155,160,0.45)'], bank: ['rgba(95,80,50,0.55)', 'rgba(120,110,70,0.6)'], snow: false,
+  },
+  'late summer': {
+    base: { plains: ['#a09a5a', '#948f52'], forest: ['#66703c', '#586434'], hills: ['#ab9c64', '#9c8e58'], marsh: ['#7a7a4a', '#6e7046'],
+      river: ['#8a8752', '#807d4c'], lake: ['#8a8752', '#807d4c'], ford: ['#928a55', '#88814f'], bridge: ['#958f56', '#8b8650'], village: ['#a29a5c', '#979055'] },
+    tuft: ['rgba(90,80,30,0.35)', 'rgba(215,200,130,0.3)'],
+    farm: ['rgba(214,184,96,0.6)', 'rgba(190,160,80,0.55)', 'rgba(140,105,60,0.45)', 'rgba(205,180,105,0.55)'],
+    leaf: [['#9aa456', '#5a6a32'], ['#8c9a4c', '#4f622e']], leafDark: '#2f3c1c', conifer: ['#5f7042', '#22301a'],
+    water: ['#3e5a60', '#4d6c70', 'rgba(130,160,160,0.45)'], bank: ['rgba(110,90,55,0.55)', 'rgba(140,125,80,0.6)'], snow: false,
+  },
+  autumn: {
+    base: { plains: ['#8c8150', '#807748'], forest: ['#6a5a34', '#5c4f2e'], hills: ['#97845a', '#887650'], marsh: ['#6e6a44', '#646040'],
+      river: ['#76704a', '#6c6744'], lake: ['#76704a', '#6c6744'], ford: ['#7f774c', '#757047'], bridge: ['#837a4e', '#79714a'], village: ['#8e8250', '#84794a'] },
+    tuft: ['rgba(80,60,25,0.35)', 'rgba(200,170,110,0.25)'],
+    farm: ['rgba(150,110,60,0.5)', 'rgba(120,90,50,0.5)', 'rgba(170,140,80,0.45)', 'rgba(110,85,55,0.5)'],
+    leaf: [['#d29a45', '#8a4a1e'], ['#c0682c', '#7a3218'], ['#d8b84e', '#8a6a22'], ['#9a8a40', '#5a5026']], leafDark: '#3a2412', conifer: ['#4f6238', '#1d2a15'],
+    water: ['#38525a', '#46646c', 'rgba(120,145,150,0.4)'], bank: ['rgba(90,70,45,0.55)', 'rgba(115,95,60,0.6)'], snow: false,
+  },
+  winter: {
+    base: { plains: ['#d8dbd4', '#cdd1c9'], forest: ['#b4baae', '#a9b0a3'], hills: ['#e2e3dc', '#d6d8d0'], marsh: ['#b9bfb4', '#adb4a8'],
+      river: ['#c8ccc4', '#bfc4bb'], lake: ['#c8ccc4', '#bfc4bb'], ford: ['#c6c9c0', '#bcc0b7'], bridge: ['#ced1c9', '#c5c9c0'], village: ['#d2d3ca', '#c8cac0'] },
+    tuft: ['rgba(110,115,100,0.35)', 'rgba(255,255,255,0.4)'],
+    farm: ['rgba(235,236,230,0.6)', 'rgba(200,200,190,0.5)', 'rgba(150,140,120,0.35)', 'rgba(225,225,215,0.55)'],
+    leaf: [['#857a6c', '#4a4038'], ['#7a7264', '#433b33']], leafDark: '#2e2822', conifer: ['#4c5e48', '#18241a'],
+    water: ['#3e5560', '#536e78', 'rgba(190,215,225,0.5)'], bank: ['rgba(150,150,140,0.55)', 'rgba(210,215,210,0.7)'], snow: true,
+  },
 };
+let PAL = PALETTES.summer;
 
 function shade(hex, amt) {
   const n = parseInt(hex.slice(1), 16);
@@ -54,6 +80,7 @@ function renderTerrain(map, scale) {
   ctx.scale(scale, scale);
   const rand = mulberry32(map.seed * 7 + 3);
   const all = map.grid.flat();
+  PAL = PALETTES[map.season] || PALETTES.summer;
 
   // backdrop around the board: dark tabletop
   ctx.fillStyle = '#2a2218';
@@ -63,11 +90,11 @@ function renderTerrain(map, scale) {
   const base = document.createElement('canvas');
   base.width = MAP_PX_W; base.height = MAP_PX_H;
   const bx = base.getContext('2d');
-  bx.fillStyle = '#7d834a';
+  bx.fillStyle = PAL.base.plains[1];
   bx.fillRect(0, 0, MAP_PX_W, MAP_PX_H);
   for (const h of all) {
     const p = hexCenter(h.c, h.r);
-    const [a, b] = TERRAIN_BASE[h.t];
+    const [a, b] = PAL.base[h.t];
     bx.fillStyle = h.v < 0.5 ? a : b;
     hexPath(bx, p.x, p.y, HEX_R + 1);
     bx.fill();
@@ -105,7 +132,7 @@ function renderTerrain(map, scale) {
     for (let i = 0; i < 26; i++) {
       const a = rand() * Math.PI * 2, d = Math.sqrt(rand()) * HEX_R * 0.9;
       const x = p.x + Math.cos(a) * d, y = p.y + Math.sin(a) * d;
-      ctx.strokeStyle = rand() < 0.5 ? 'rgba(60,70,25,0.35)' : 'rgba(190,185,120,0.25)';
+      ctx.strokeStyle = rand() < 0.5 ? PAL.tuft[0] : PAL.tuft[1];
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (rand() - 0.5) * 3, y - 2 - rand() * 3); ctx.stroke();
     }
@@ -117,7 +144,8 @@ function renderTerrain(map, scale) {
   for (const h of all) if (h.t === 'hills') drawHill(ctx, h, rand);
   // 5. marsh
   for (const h of all) if (h.t === 'marsh') drawMarsh(ctx, h, rand);
-  // 6. river with banks, fords and bridge
+  // 6. lakes, then rivers with banks, fords and bridges
+  drawLakes(ctx, map, rand);
   drawRiver(ctx, map, rand);
   // 7. trees (forests plus a few lone trees), drawn back to front
   const trees = [];
@@ -127,7 +155,7 @@ function renderTerrain(map, scale) {
       const n = 11 + Math.floor(rand() * 4);
       for (let i = 0; i < n; i++) {
         const a = rand() * Math.PI * 2, d = Math.sqrt(rand()) * HEX_R * 0.78;
-        trees.push({ x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d, s: 6 + rand() * 4, conifer: rand() < 0.3 });
+        trees.push({ x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d, s: 6 + rand() * 4, conifer: rand() < (PAL.snow ? 0.7 : 0.3) });
       }
     } else if ((h.t === 'plains' && !h.farm && rand() < 0.12) || (h.t === 'hills' && rand() < 0.15)) {
       const a = rand() * Math.PI * 2, d = HEX_R * (0.4 + rand() * 0.35);
@@ -143,6 +171,7 @@ function renderTerrain(map, scale) {
   ctx.lineWidth = 0.8;
   ctx.strokeStyle = 'rgba(25,20,10,0.16)';
   for (const h of all) {
+    if (h.t === 'lake') continue;
     const p = hexCenter(h.c, h.r);
     hexPath(ctx, p.x, p.y);
     ctx.stroke();
@@ -178,7 +207,7 @@ function drawFarm(ctx, h, rand) {
   ctx.clip();
   ctx.translate(p.x, p.y);
   ctx.rotate(rand() * Math.PI);
-  const cols = ['rgba(196,170,90,0.55)', 'rgba(140,150,80,0.45)', 'rgba(130,100,60,0.45)', 'rgba(175,160,95,0.5)'];
+  const cols = PAL.farm;
   let y = -HEX_R;
   while (y < HEX_R) {
     const w = 6 + rand() * 8;
@@ -206,9 +235,11 @@ function drawHill(ctx, h, rand) {
     ctx.fillStyle = 'rgba(45,38,18,0.25)';
     ctx.beginPath(); ctx.ellipse(x + 5, y + 4, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
     const g = ctx.createRadialGradient(x - rx * 0.35, y - ry * 0.45, 2, x, y, rx * 1.05);
-    g.addColorStop(0, 'rgba(215,200,140,0.6)');
-    g.addColorStop(0.55, 'rgba(155,140,88,0.4)');
-    g.addColorStop(1, 'rgba(90,78,42,0.35)');
+    if (PAL.snow) {
+      g.addColorStop(0, 'rgba(255,255,255,0.8)'); g.addColorStop(0.55, 'rgba(225,228,225,0.5)'); g.addColorStop(1, 'rgba(140,145,140,0.4)');
+    } else {
+      g.addColorStop(0, 'rgba(215,200,140,0.6)'); g.addColorStop(0.55, 'rgba(155,140,88,0.4)'); g.addColorStop(1, 'rgba(90,78,42,0.35)');
+    }
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
     // hachures down the slope
@@ -247,14 +278,42 @@ function drawMarsh(ctx, h, rand) {
   }
 }
 
-function riverPoints(map) {
-  const pts = map.river.map(h => hexCenter(h.c, h.r));
-  // extend beyond the board edges
+function riverPoints(map, path) {
+  const pts = path.map(h => hexCenter(h.c, h.r));
   const f = pts[0], s = pts[1] || f;
-  pts.unshift({ x: f.x + (f.x - s.x), y: f.y - HEX_R * 1.6 });
+  const edgeStart = path[0].r === 0 || path[0].r === ROWS - 1 || path[0].c === 0 || path[0].c === COLS - 1;
+  if (edgeStart) pts.unshift({ x: f.x + (f.x - s.x) * 1.6, y: f.y + (f.y - s.y) * 1.6 });
   const l = pts[pts.length - 1], m = pts[pts.length - 2] || l;
-  pts.push({ x: l.x + (l.x - m.x), y: l.y + HEX_R * 1.6 });
+  if (path.join) pts.push(hexCenter(path.join.c, path.join.r));
+  else pts.push({ x: l.x + (l.x - m.x) * 1.6, y: l.y + (l.y - m.y) * 1.6 });
   return pts;
+}
+
+function drawLakes(ctx, map, rand) {
+  const W = PAL.water, B = PAL.bank;
+  const layers = [[B[0], 1.16], [B[1], 1.04], [W[0], 0.96], [W[1], 0.89]];
+  ctx.save();
+  ctx.filter = 'blur(1.5px)';
+  for (const [col, k] of layers) {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    for (const blob of map.lakes) for (const h of blob) {
+      const p = hexCenter(h.c, h.r);
+      ctx.moveTo(p.x + HEX_R * k, p.y);
+      ctx.arc(p.x, p.y, HEX_R * k, 0, Math.PI * 2);
+    }
+    ctx.fill();
+  }
+  ctx.restore();
+  ctx.strokeStyle = PAL.snow ? 'rgba(235,245,250,0.5)' : 'rgba(200,220,215,0.25)';
+  ctx.lineWidth = 1;
+  for (const blob of map.lakes) for (const h of blob) {
+    const p = hexCenter(h.c, h.r);
+    for (let k = 0; k < 3; k++) {
+      const x = p.x + (rand() - 0.5) * HEX_R, y = p.y + (rand() - 0.5) * HEX_R * 0.8;
+      ctx.beginPath(); ctx.moveTo(x - 5, y); ctx.quadraticCurveTo(x, y - 2, x + 5, y); ctx.stroke();
+    }
+  }
 }
 
 function strokeSmooth(ctx, pts) {
@@ -270,16 +329,21 @@ function strokeSmooth(ctx, pts) {
 }
 
 function drawRiver(ctx, map, rand) {
+  for (const path of map.rivers) drawOneRiver(ctx, map, path, rand);
+}
+
+function drawOneRiver(ctx, map, path, rand) {
+  const W = PAL.water, B = PAL.bank;
   // jitter the centreline slightly so it does not look grid-bound
-  const pts = riverPoints(map).map((p, i, a) => (i === 0 || i === a.length - 1) ? p
+  const pts = riverPoints(map, path).map((p, i, a) => (i === 0 || i === a.length - 1) ? p
     : { x: p.x + (rand() - 0.5) * 8, y: p.y + (rand() - 0.5) * 6 });
   ctx.save();
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.strokeStyle = 'rgba(95,80,50,0.55)'; ctx.lineWidth = HEX_R * 1.25; strokeSmooth(ctx, pts);
-  ctx.strokeStyle = 'rgba(120,110,70,0.6)'; ctx.lineWidth = HEX_R * 1.0; strokeSmooth(ctx, pts);
-  ctx.strokeStyle = '#3c5a63'; ctx.lineWidth = HEX_R * 0.78; strokeSmooth(ctx, pts);
-  ctx.strokeStyle = '#4c6e76'; ctx.lineWidth = HEX_R * 0.55; strokeSmooth(ctx, pts);
-  ctx.strokeStyle = 'rgba(120,155,160,0.45)'; ctx.lineWidth = HEX_R * 0.22; strokeSmooth(ctx, pts);
+  ctx.strokeStyle = B[0]; ctx.lineWidth = HEX_R * 1.25; strokeSmooth(ctx, pts);
+  ctx.strokeStyle = B[1]; ctx.lineWidth = HEX_R * 1.0; strokeSmooth(ctx, pts);
+  ctx.strokeStyle = W[0]; ctx.lineWidth = HEX_R * 0.78; strokeSmooth(ctx, pts);
+  ctx.strokeStyle = W[1]; ctx.lineWidth = HEX_R * 0.55; strokeSmooth(ctx, pts);
+  ctx.strokeStyle = W[2]; ctx.lineWidth = HEX_R * 0.22; strokeSmooth(ctx, pts);
   // ripples
   ctx.strokeStyle = 'rgba(200,220,215,0.25)';
   ctx.lineWidth = 1;
@@ -294,12 +358,12 @@ function drawRiver(ctx, map, rand) {
   ctx.restore();
 
   // crossings
-  map.river.forEach((h, i) => {
+  path.forEach((h, i) => {
     const t = map.grid[h.r][h.c].t;
     if (t !== 'ford' && t !== 'bridge') return;
     const p = hexCenter(h.c, h.r);
-    const prev = hexCenter(...(i > 0 ? [map.river[i - 1].c, map.river[i - 1].r] : [h.c, h.r - 1]));
-    const next = map.river[i + 1] ? hexCenter(map.river[i + 1].c, map.river[i + 1].r) : { x: p.x, y: p.y + HEX_R };
+    const prev = i > 0 ? hexCenter(path[i - 1].c, path[i - 1].r) : { x: p.x, y: p.y - HEX_R };
+    const next = path[i + 1] ? hexCenter(path[i + 1].c, path[i + 1].r) : { x: p.x, y: p.y + HEX_R };
     const flow = Math.atan2(next.y - prev.y, next.x - prev.x);
     ctx.save();
     ctx.translate(p.x, p.y);
@@ -344,7 +408,7 @@ function drawTree(ctx, t, rand) {
   ctx.beginPath(); ctx.ellipse(x + s * 0.55, y + s * 0.45, s * 1.05, s * 0.8, 0, 0, Math.PI * 2); ctx.fill();
   if (t.conifer) {
     const g = ctx.createRadialGradient(x - s * 0.3, y - s * 0.3, 1, x, y, s * 1.1);
-    g.addColorStop(0, '#5d7440'); g.addColorStop(1, '#1f2e17');
+    g.addColorStop(0, PAL.conifer[0]); g.addColorStop(1, PAL.conifer[1]);
     ctx.fillStyle = g;
     ctx.beginPath();
     for (let i = 0; i < 16; i++) {
@@ -352,17 +416,19 @@ function drawTree(ctx, t, rand) {
       ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
     }
     ctx.closePath(); ctx.fill();
+    if (PAL.snow) { ctx.fillStyle = 'rgba(245,248,250,0.75)'; ctx.beginPath(); ctx.arc(x - s * 0.25, y - s * 0.3, s * 0.42, 0, Math.PI * 2); ctx.fill(); }
   } else {
     const blobs = 3 + Math.floor(rand() * 2);
     for (let i = 0; i < blobs; i++) {
       const bx = x + (rand() - 0.5) * s * 0.8, by = y + (rand() - 0.5) * s * 0.8, br = s * (0.6 + rand() * 0.3);
       const g = ctx.createRadialGradient(bx - br * 0.4, by - br * 0.45, 0.5, bx, by, br);
-      const hue = rand();
-      g.addColorStop(0, hue < 0.5 ? '#8ea050' : '#7f9548');
-      g.addColorStop(0.6, hue < 0.5 ? '#4e6630' : '#46602e');
-      g.addColorStop(1, '#2a3a1a');
+      const lc = PAL.leaf[Math.floor(rand() * PAL.leaf.length)];
+      g.addColorStop(0, lc[0]);
+      g.addColorStop(0.6, lc[1]);
+      g.addColorStop(1, PAL.leafDark);
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+      if (PAL.snow) { ctx.fillStyle = 'rgba(245,248,250,0.55)'; ctx.beginPath(); ctx.arc(bx - br * 0.3, by - br * 0.35, br * 0.45, 0, Math.PI * 2); ctx.fill(); }
     }
   }
 }
@@ -401,8 +467,8 @@ function drawVillage(ctx, h, rand) {
     const dark = tile ? '#6e3324' : '#7d6538';
     ctx.fillStyle = 'rgba(15,10,5,0.45)';
     ctx.fillRect(-hs.w / 2 + 2.5, -hs.h / 2 + 2.5, hs.w, hs.h);
-    ctx.fillStyle = light; ctx.fillRect(-hs.w / 2, -hs.h / 2, hs.w, hs.h / 2);
-    ctx.fillStyle = dark; ctx.fillRect(-hs.w / 2, 0, hs.w, hs.h / 2);
+    ctx.fillStyle = PAL.snow ? '#f2f3f0' : light; ctx.fillRect(-hs.w / 2, -hs.h / 2, hs.w, hs.h / 2);
+    ctx.fillStyle = PAL.snow ? '#c9ccc8' : dark; ctx.fillRect(-hs.w / 2, 0, hs.w, hs.h / 2);
     ctx.strokeStyle = 'rgba(30,20,10,0.8)'; ctx.lineWidth = 0.7;
     ctx.strokeRect(-hs.w / 2, -hs.h / 2, hs.w, hs.h);
     ctx.beginPath(); ctx.moveTo(-hs.w / 2, 0); ctx.lineTo(hs.w / 2, 0); ctx.stroke();

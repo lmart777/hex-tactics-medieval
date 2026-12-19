@@ -13,7 +13,9 @@ function enemiesOf(G, side) { return G.units.filter(u => u.alive && u.side !== s
 function friendsOf(G, side) { return G.units.filter(u => u.alive && u.side === side); }
 
 function moveCost(G, u, c, r) {
-  return TERRAIN[terrainAt(G, c, r)].cost[u.def.cat];
+  const t = terrainAt(G, c, r);
+  if (t === 'forest' && u.def.forestWalk) return u.def.cat === 'art' ? 2 : u.def.cat === 'cav' ? 2 : 1;
+  return TERRAIN[t].cost[u.def.cat];
 }
 
 function inEnemyZoc(G, u, c, r) {
@@ -110,7 +112,7 @@ function strikeValue(G, att, def, ranged, from, opts = {}) {
   if (aura) { A *= 1 + aura; notes.push('leadership'); }
   const isCharge = !ranged && !opts.retaliation && hasTrait(att, 'charge') && (opts.movedDist ?? att.movedDist) >= 2 &&
     !NO_CHARGE_TERRAIN.has(defT) && !hasTrait(def, 'antiCav') && !hasTrait(def, 'fort');
-  if (isCharge) { A *= 1.4; notes.push('charge'); }
+  if (isCharge) { A *= 1 + (att.def.chargeBonus ?? 0.4); notes.push('charge'); }
   if (hasTrait(att, 'antiCav') && def.def.cat === 'cav') { A *= 1.5; notes.push('anti-cavalry'); }
   if (!ranged && att.def.cat === 'cav' && defT === 'forest') { A *= 0.8; notes.push('woods'); }
   if (!ranged && !opts.retaliation) {

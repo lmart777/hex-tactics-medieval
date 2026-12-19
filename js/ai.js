@@ -7,13 +7,13 @@
 function buildRandomArmy(facId, era, budget = BUDGET, existing = [], rand = Math.random) {
   const pool = unitsFor(facId, era);
   const army = existing.slice();
-  let spent = army.reduce((s, id) => s + UNIT_BY_ID[id].cost, 0);
+  let spent = army.reduce((s, id) => s + natUnit(id, facId).cost, 0);
   const count = id => army.filter(x => x === id).length;
   const canAdd = d => spent + d.cost <= budget && count(d.id) < (d.max ?? MAX_COPIES);
   const add = d => { army.push(d.id); spent += d.cost; };
 
   const cmds = pool.filter(u => u.cat === 'cmd').sort((a, b) => b.cost - a.cost);
-  if (!army.some(id => UNIT_BY_ID[id].cat === 'cmd') && cmds.length) {
+  if (!army.some(id => natUnit(id, facId).cat === 'cmd') && cmds.length) {
     const pick = cmds.find(canAdd);
     if (pick) add(pick);
   }
